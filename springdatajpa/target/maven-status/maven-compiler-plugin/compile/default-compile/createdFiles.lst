@@ -1,0 +1,10 @@
+com\sqs\springdatajpa\controller\TestController.class
+com\sqs\springdatajpa\entity\Customer.class
+com\sqs\springdatajpa\entity\Linkman.class
+com\sqs\springdatajpa\repository\CustomerRepo.class
+com\sqs\springdatajpa\repository\RoleRepo.class
+com\sqs\springdatajpa\entity\Role.class
+com\sqs\springdatajpa\entity\User.class
+com\sqs\springdatajpa\repository\UserRepo.class
+com\sqs\springdatajpa\SpringdatajpaApplication.class
+com\sqs\springdatajpa\repository\LinkmanRepo.class

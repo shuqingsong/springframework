@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sqs.springboot.dao.cluster.CityDao">
+	<resultMap id="CityResultMap" type="com.sqs.springboot.domain.City">
+		<result column="id" property="id" />
+		<result column="province_id" property="provinceId" />
+		<result column="city_name" property="cityName" />
+		<result column="description" property="description" />
+	</resultMap>
+	<select id="queryCityById" parameterType="java.lang.Long" resultMap="CityResultMap">
+		select id,province_id,city_name,description
+		from City
+		where id = #{id}
+	</select>
+	<select id="queryCityList" resultMap="CityResultMap">
+		select id,province_id,city_name,description
+		from City
+	</select>
+
+	<insert id="insertCity" parameterType="com.sqs.springboot.domain.City">
+		insert into City
+		(id,province_id,city_name,description)
+		values
+		(#{id},#{provinceId},#{cityName},#{description})
+	</insert>
+
+	<update id="updateCity" parameterType="com.sqs.springboot.domain.City">
+		update City set
+		<if test="provinceId!=null and provinceId!=''">
+			province_id = #{provinceId},
+		</if>
+		<if test="cityName!=null and cityName!=''">
+			city_name = #{cityName},
+		</if>
+		description = #{description}
+		where id = #{id}
+	</update>
+
+	<delete id="deleteCity" parameterType="java.lang.Long">
+		delete from City
+		where id = #{id}
+	</delete>
+
+</mapper>

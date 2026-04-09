@@ -1,0 +1,20 @@
+server:
+  port: 8763
+
+spring:
+  application:
+    name: configserver
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/shuqingsong/jave.git
+          search-paths: config
+          username: shuqingsong
+          password: sQS200628.
+      label: master
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

@@ -1,0 +1,6 @@
+com\sqs\springdatajpa\repository\CustomerRepoSpecTest.class
+com\sqs\springdatajpa\repository\CustomerRepoTest.class
+com\sqs\springdatajpa\repository\OneToManyTest.class
+com\sqs\springdatajpa\SpringdatajpaApplicationTests.class
+com\sqs\springdatajpa\repository\ManyToManyTest.class
+com\sqs\springdatajpa\repository\CustomerRepoJPQLTest.class

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sqs.springboot.dao.UserDao">
+    <resultMap id="UserResultMap" type="java.util.Map">
+        <result column="UserSeq" property="UserSeq" />
+        <result column="IdNo" property="IdNo" />
+        <result column="IdType" property="IdType" />
+        <result column="Name" property="Name" />
+        <result column="Mobile" property="Mobile" />
+        <result column="State" property="State" />
+    </resultMap>
+    <select id="queryUserByUserSeq" parameterType="java.util.Map" resultMap="UserResultMap">
+        select UserSeq,IdNo,IdType,Name,Mobile,State
+        from User
+        where UserSeq = #{UserSeq}
+    </select>
+    <select id="queryUserList" resultMap="UserResultMap">
+        select UserSeq,IdNo,IdType,Name,Mobile,State
+        from User
+    </select>
+
+    <insert id="insertUser" parameterType="java.util.Map">
+        insert into User
+        (UserSeq,IdNo,IdType,Name,Mobile,State)
+        values
+        (#{UserSeq},#{IdNo},#{IdType},#{Name},#{Mobile},#{State})
+    </insert>
+
+    <update id="updateUser" parameterType="java.util.Map">
+        update User set
+        <if test="IdNo!=null and IdNo!=''">
+            IdNo = #{IdNo},
+        </if>
+        <if test="IdType!=null and IdType!=''">
+            IdType = #{IdType},
+        </if>
+        <if test="Name!=null and Name!=''">
+            Name = #{Name},
+        </if>
+        <if test="Mobile!=null and Mobile!=''">
+            Mobile = #{Mobile},
+        </if>
+        State = #{State}
+        where UserSeq = #{UserSeq}
+    </update>
+
+    <delete id="deleteUser" parameterType="java.util.Map">
+        delete from User
+        where UserSeq = #{UserSeq}
+    </delete>
+
+</mapper>

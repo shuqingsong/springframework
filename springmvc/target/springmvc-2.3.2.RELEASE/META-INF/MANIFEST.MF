@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Implementation-Title: springmvc
+Implementation-Version: 2.3.2.RELEASE
+Built-By: SQS19911128
+Implementation-Vendor-Id: org.springframework.boot
+Created-By: IntelliJ IDEA
+Build-Jdk: 1.8.0_45
+Main-Class: ${start-class}
+
